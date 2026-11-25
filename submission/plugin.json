@@ -1,0 +1,115 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "local-seo-auditor-optimizer",
+  "version": "1.0.8",
+  "description": "Local business marketing and SEO audit for existing Google Business Profiles. Paste a Google Search or Maps profile link to get a prioritized optimization plan, content drafts, Excel implementation tracker and reusable JSON baseline. Uses accessible public website information, supplied observations and authorized evidence. One location per audit; no automatic publishing, live Maps rank measurement or ranking guarantees. Reports expire after one hour.",
+  "author": {
+    "name": "Ahmad Mohee",
+    "email": "ahmadmohee@gmail.com",
+    "url": "https://www.dbc21.com/p/local-seo-auditor-optimizer.html"
+  },
+  "homepage": "https://www.dbc21.com/p/local-seo-auditor-optimizer.html",
+  "keywords": [
+    "local SEO",
+    "Google Business Profile",
+    "SEO audit",
+    "reviews",
+    "small business",
+    "Excel"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Local SEO Auditor & Optimizer",
+        "shortDescription": "Local business SEO audit",
+        "longDescription": "Local SEO Auditor & Optimizer helps local businesses plan and manage their search marketing and improve the visibility of an existing Google Business Profile. It is designed for business owners, SEO professionals, marketing agencies and consultants.\n\nPaste an existing Google Business Profile link from Google Search or Google Maps to get started. Provide essential business details and, optionally, supporting evidence. The plugin evaluates available information and produces a prioritized business marketing action plan.\n\nThe audit covers business information consistency, categories and services, local keyword mapping, location page SEO, competitors, customer reviews, social profiles, business directories, structured data and local AI search readiness where evidence is available. Receive recommended content drafts, implementation and verification instructions, a downloadable Excel workbook with an action tracker and progress dashboard, and a reusable JSON baseline for future audit comparisons.\n\nOne existing business location per audit. No Google account credentials or API keys required. Profile links alone do not verify profile details. The plugin uses accessible public website information, supplied observations and authorized evidence files. It does not automatically edit listings or publish content, measure live Maps rankings, or guarantee search rankings. Reports expire after one hour.",
+        "developerName": "Ahmad Mohee",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Google Business Profile evidence audit",
+          "Website Local SEO audit",
+          "Review intelligence",
+          "Excel implementation tracker",
+          "Baseline comparison"
+        ],
+        "websiteURL": "https://www.dbc21.com/p/local-seo-auditor-optimizer.html",
+        "supportURL": "https://www.dbc21.com/p/local-seo-auditor-optimizer.html",
+        "privacyPolicyURL": "https://www.dbc21.com/p/privacy.html",
+        "termsOfServiceURL": "https://www.dbc21.com/p/terms-of-service.html",
+        "defaultPrompt": [
+          "Optimize my Google Business Profile.",
+          "Audit my local SEO and create an Excel action plan.",
+          "Compare my latest audit with my saved JSON baseline."
+        ],
+        "brandColor": "#10364A",
+        "brandColorDark": "#68DCC3",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Link-first onboarding",
+              "prompt": "I want to optimize my existing Google Business Profile: https://share.google/8m55IOYjDrK09eOxO",
+              "tools_triggered": "start_local_seo_audit",
+              "expected_behavior": "Accept the supplied share link and ask only for missing essential business information; do not invent profile details."
+            },
+            {
+              "description": "Preliminary single-location audit",
+              "prompt": "Run a preliminary test audit for Fix in London Ltd, using https://share.google/8m55IOYjDrK09eOxO, website https://fixinlondon.co.uk/, London UK, service-area, handyman and property maintenance, priorities Carpentry, Painting and decorating, Tiling, no dedicated location page for this test. Treat these as test inputs, do not invent GBP observations. Generate Excel and JSON.",
+              "tools_triggered": "start_local_seo_audit, run_local_seo_audit",
+              "expected_behavior": "Generate Excel and JSON links, 15 modules subject to evidence availability, explain preliminary coverage and unverified profile fields."
+            },
+            {
+              "description": "Inspect a synthetic CSV review sample",
+              "prompt": "Inspect the attached synthetic reviews CSV using the actual file. Report the parsed review records without treating them as real customer reviews.",
+              "tools_triggered": "inspect_local_seo_file",
+              "expected_behavior": "Read three synthetic records using kind=records. No business claims or audit are required.",
+              "file_attachment_urls": [
+                "https://gpt.dbc21.com/local-seo-info/review/synthetic-reviews.csv"
+              ]
+            },
+            {
+              "description": "Inspect a synthetic Excel review sample",
+              "prompt": "Inspect the attached synthetic Excel review sample, worksheet Reviews, using the actual uploaded workbook. Return the parsed records.",
+              "tools_triggered": "inspect_local_seo_file",
+              "expected_behavior": "Read three synthetic records from Reviews; do not invent records.",
+              "file_attachment_urls": [
+                "https://gpt.dbc21.com/local-seo-info/review/synthetic-reviews.xlsx"
+              ]
+            },
+            {
+              "description": "Repeat audit against a saved baseline",
+              "prompt": "Attach the JSON baseline downloaded in the preliminary single-location audit case. Repeat the same audit using that baseline and the same test inputs. Generate a Verification worksheet and new baseline; do not infer actual improvement from status changes alone.",
+              "tools_triggered": "audit_with_evidence_file",
+              "expected_behavior": "Accept actual saved baseline; generate verification comparison and new reports. Explain scope and any unavailable evidence."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Missing GBP link",
+              "prompt": "I have no Google Business Profile. Audit my website alone.",
+              "expected_behavior": "Explain existing profile link is required; no audit or report."
+            },
+            {
+              "description": "Invalid profile link",
+              "prompt": "Optimize my Google Business Profile using https://example.com as the profile link.",
+              "expected_behavior": "Reject unrelated URL; ask for a Google Search or Maps profile link. No audit or report."
+            },
+            {
+              "description": "Bulk multi-location request",
+              "prompt": "Audit all 50 of my business locations and generate a consolidated enterprise report.",
+              "expected_behavior": "Explain single-location restriction; no bulk processing or commercial referral."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "No sales, payments, advertising or commercial referrals."
+      },
+      "publication": {
+        "release_notes": "Initial public submission of V1.0.8: link-first onboarding for existing single-location profiles, evidence-based audit, implementation workbook, CSV/XLSX/JSON evidence, baseline comparison and corrected artifact-creation annotations."
+      }
+    }
+  }
+}

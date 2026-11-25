@@ -1,0 +1,2 @@
+Review the privacy and terms pages before running deploy.sh. Confirm operator identity, actual infrastructure backup practices and system log retention, deletion contact handling and applicable law. This package intentionally does not change global journal retention, firewall, authentication, Caddy challenge or the other plugin.
+Public demo recording must be genuine and recorded in ChatGPT; not included.

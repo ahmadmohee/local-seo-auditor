@@ -1,0 +1,32 @@
+[Unit]
+Description=Local SEO Auditor & Optimizer
+After=network-online.target
+[Service]
+Type=simple
+User=localseo
+Group=localseo
+WorkingDirectory=/opt/local-seo-auditor
+EnvironmentFile=/etc/local-seo-auditor.env
+ExecStart=/opt/local-seo-auditor/.venv/bin/uvicorn server:app --host 127.0.0.1 --port 8766 --workers 1 --no-access-log --limit-concurrency 8 --timeout-keep-alive 5
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/local-seo-auditor
+UMask=0077
+MemoryHigh=256M
+MemoryMax=384M
+MemorySwapMax=0
+CPUQuota=20%
+CPUWeight=10
+Nice=15
+IOWeight=10
+IOSchedulingClass=idle
+TasksMax=32
+LimitNOFILE=512
+RestartSec=15
+LogRateLimitIntervalSec=60
+LogRateLimitBurst=50
+[Install]
+WantedBy=multi-user.target

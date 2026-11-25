@@ -1,0 +1,13 @@
+[Unit]
+Description=Remove expired Local SEO reports
+[Service]
+Type=oneshot
+User=localseo
+Group=localseo
+Nice=19
+IOSchedulingClass=idle
+ExecStart=/usr/bin/find /var/lib/local-seo-auditor -maxdepth 1 -type f \( -name *.xlsx -o -name *.json \) -mmin +59 -delete
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/local-seo-auditor

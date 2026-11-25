@@ -1,0 +1,4 @@
+# Insert inside the existing gpt.dbc21.com site block, before a catch-all handler.
+handle_path /local-seo/* {
+    reverse_proxy 127.0.0.1:8766
+}
