@@ -4,6 +4,26 @@ Evidence-based, single-location Google Business Profile and website optimization
 
 Developed by Ahmad Mohee. For plugin support and feedback, contact ahmadmohee@gmail.com.
 
+## 🚀 Now available on ChatGPT
+
+[![OpenAI Approved](https://img.shields.io/badge/OpenAI-Approved-10a37f)](https://chatgpt.com/plugins/plugin_asdk_app_6b072d01c8488191b9a480776e37f968)
+[![Version](https://img.shields.io/badge/Version-1.0.8-blue)](https://github.com/ahmadmohee/local-seo-auditor)
+[![Open in ChatGPT](https://img.shields.io/badge/Launch-ChatGPT-10a37f)](https://chatgpt.com/plugins/plugin_asdk_app_6b072d01c8488191b9a480776e37f968)
+
+Local SEO Auditor & Optimizer has been officially approved by OpenAI and is now available through the ChatGPT plugin directory.
+
+**[Launch Local SEO Auditor & Optimizer](https://chatgpt.com/plugins/plugin_asdk_app_6b072d01c8488191b9a480776e37f968)**
+
+Professional local SEO auditing and actionable optimization recommendations directly inside ChatGPT.
+
+- Free to use, subject to ChatGPT access requirements.
+- No paid external API subscriptions.
+- No Google account credentials required.
+- Comprehensive Excel deliverables.
+- Reusable JSON baseline for progress tracking.
+
+[Official website, documentation and support](https://www.dbc21.com/p/local-seo-auditor-optimizer.html)
+
 ## Workflow
 1. Start by pasting the existing GBP link from Google Search or Google Maps. Accept the Share link (`share.google`, `maps.app.goo.gl`) or the original browser URL (`google.com/search`, `google.com/maps/place`) as copied. Use available public observations to fill business details and ask only for missing required fields; social links and additional evidence are optional. Validate using `start_local_seo_audit`. A link does not verify profile identity or fields. No website-only audits or new-profile setup.
 2. Run the existing-profile optimization audit with website evidence, or supply a single-profile Google export and optional dated observations, competitor/review/citation/query-page files. Use `inspect_local_seo_file` to map nonstandard layouts or `audit_with_evidence_file` for direct tabular processing. Missing evidence stays unknown. `run_local_seo_audit` accepts structured facts; use content briefs to draft truthful copy in ChatGPT and rerun with `content_drafts` if desired. No changes are published.
